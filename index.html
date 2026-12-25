@@ -8,6 +8,7 @@ h1{display:flex;align-items:center;gap:.28em;line-height:1;font-family:Arial,san
 .track .save{background:#ff9988;color:#301925;border-color:#ffb4a8}
 .track .save-note{flex:0 0 100%;margin:0;font-size:14px;line-height:1.55;color:#b8e7d1;overflow-wrap:anywhere}
 .save-note:empty{display:none}
+@media(max-width:600px){.meters{width:65%}}
 details{color:#dedddd;font-size:14px;line-height:1.65;margin:15px 0}
 summary{cursor:pointer;color:#ffb4a8}
 @media(max-width:680px){
@@ -113,27 +114,100 @@ function display(data){
  $('tracks').append(el)
  })
  }
- draw()
+// Visual clock follows recorded audio, including pauses. The recorder never waits for paint.
+ if(s.mode==='recording')scheduleGarden()
+ else{cancelAnimationFrame(frame);frame=0;draw()}
+}
+const canvas=$('art'),g=canvas.getContext('2d')
+const quietMotion=matchMedia('(prefers-reduced-motion: reduce)')
+let frame=0,lastPaint=0,phase=0,level=0,accent=0,reference=.02,drive=0
+const unit=x=>Math.max(0,Math.min(1,x))
+function hear(peak,dt){
+ // Relative peaks also respond to low-level line inputs.
+ reference=Math.max(.009,peak,reference*Math.exp(-dt/2))
+ const target=unit((peak-.0005)/reference)
+ accent=Math.max(accent*.64,unit((target-drive)*2.4))
+ drive=target
+}
+function scheduleGarden(){
+ if(!frame)frame=requestAnimationFrame(paintGarden)
+}
+function paintGarden(now){
+ frame=0
+ if(s.mode!=='recording')return
+ if(now-lastPaint>=(quietMotion.matches?190:32)){
+  const dt=Math.min(.11,(now-lastPaint)/1000)
+  level+=(drive-level)*(1-Math.exp(-dt*(drive>level?19:6)))
+  phase+=dt*(1.15+level*1.65)
+  lastPaint=now;draw()
+ }
+ scheduleGarden()
 }
 function draw(){
- let c=$('art'),g=c.getContext('2d'),w=c.width=Math.round(c.clientWidth/3),h=c.height=Math.round(c.clientHeight/3)
- function p(x,y,a,b,color){g.fillStyle=color;g.fillRect(Math.floor(x),Math.floor(y),a,b)}
- let x=Math.floor(w*.81),y=Math.floor(h*.43),v=Math.max(...s.peak),green='#8dd4a0'
- for(let i=0;i<40;i++){let X=(i*79)%w,Y=(i*41)%h;if(X>w*.59)p(X,Y,1,1,'#67857d')}
- for(let i=0;i<w;i++){let top=h-4-Math.round(2*Math.sin(i/7)+3*Math.cos(i/17));p(i,top,1,12,'#275049');p(i,h-3-Math.sin(i/5),1,6,'#346759')}
- function flower(cx,cy,k,col){
- let u=(a,b,d,e,f)=>p(cx+a*k,cy+b*k,d*k,e*k,f)
- p(cx-1,cy,2,h-cy-3,'#66b690')
- for(let j=0;j<5;j++){u(j,14-j,3,2,green);u(-j-3,17-j,3,2,'#54a085')}
- for(let i=0;i<8;i++){let a=i*Math.PI/4,dx=Math.round(Math.cos(a)*6),dy=Math.round(Math.sin(a)*6)
- u(dx-2,dy-3,5,7,col);u(dx-3,dy-2,7,5,col);u(dx-1,dy-2,2,1,'#ffb48b')}
- u(-3,-2,7,5,'#ffdb80');u(-2,-3,5,7,'#ffdb80');u(-1,-1,1,2,'#633946');u(2,-1,1,2,'#633946')
+ const w=Math.round(canvas.clientWidth/3),h=Math.round(canvas.clientHeight/3)
+ if(!w||!h)return
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const sin=Math.sin,cos=Math.cos,round=Math.round,t=s.seconds
+ const demo=t===0&&s.mode!=='recording'&&s.mode!=='paused'
+ const still=quietMotion.matches||demo,vol=still?0:level,kick=still?0:accent
+ const grow=(delay,span)=>demo?1:1-Math.pow(1-unit((t-delay)/span),2)
+ const hue=9+t*5.6+vol*15,sky=181+t*4.3+vol*8
+ const color=(hue,sat,light)=>'hsl('+hue+' '+sat+'% '+light+'%)'
+ function p(x,y,a,b,col){g.fillStyle=col;g.fillRect(round(x),round(y),Math.max(1,round(a)),Math.max(1,round(b)))}
+ const bg=g.createLinearGradient(0,0,0,h)
+ bg.addColorStop(0,color(sky+16,38,12))
+ bg.addColorStop(.64,color(sky,33,16+vol*3))
+ bg.addColorStop(1,color(sky-24,41,21+vol*4))
+ g.fillStyle=bg;g.fillRect(0,0,w,h)
+ const cx=round(w*.81),base=h-6
+ const light=g.createRadialGradient(cx,h*.58,0,cx,h*.58,h*.52)
+ light.addColorStop(0,color(hue+14,80,67));light.addColorStop(1,'transparent')
+ g.globalAlpha=.1+vol*.12;g.fillStyle=light;g.fillRect(0,0,w,h);g.globalAlpha=1
+ for(let i=0;i<23;i++){
+  let x=w*(.606+.38*((i*.61803)%1)),y=14+((i*i*9.41+i*5.1)%(h-25))
+  let tw=still?0:sin(phase*1.2+i*3)
+  p(x,y,1,1,color(sky-34,46,42+tw*15+vol*12))
+  if(tw>.87&&i%4===0){p(x-1,y,3,1,'#fbdba1');p(x,y-1,1,3,'#fbdba1')}
  }
- flower(x,y-Math.round(v*4),w>190?2:1.45,'#ff806f')
- flower(x+Math.floor(w*.105),h-18,.72,'#f7b978')
- if(w>155)flower(x-Math.floor(w*.11),h-21,.85,'#df8697')
- let hist=s.history||[]
- hist.forEach((a,i)=>{let b=Math.max(1,Math.round(Math.sqrt(a)*9));p((i+120-hist.length)*w/120,h-6-b,1,b,'#92e9b4')})
+ for(let i=0;i<w;i++){
+  p(i,h-5-round(2*sin(i/7)+2*cos(i/17)),1,11,color(sky-28,34,23))
+  p(i,h-3-sin(i/5),1,6,color(sky-39,39,30))
+ }
+ function flower(x,height,k,amount,tone,offset,main){
+  if(amount<.02)return
+  const sway=still?0:sin(phase+offset)*(.75+2.4*vol)
+  const length=round(height*(.25+.75*amount)+kick*(main?3:1))
+  const stem=j=>x+sway*(j/length)**2
+  const leaf=color(146+20*sin(t*.079),44,61)
+  for(let j=0;j<=length;j++)p(stem(j)-1,base-j,main?2:1,1,leaf)
+  for(let side of [-1,1]){
+   let j=round(length*(side>0?.42:.27)),size=round(k*4*amount)
+   for(let n=0;n<size;n++)p(stem(j)+side*(n+1)-1,base-j-n,3,round((size-n)*.45)+1,side>0?leaf:'#529d89')
+  }
+  const head=round(stem(length)),y=base-length
+  let scale=k*(.34+.66*amount)*(1+.055*vol+.07*kick)
+  function u(dx,dy,a,b,col){p(head+dx*scale,y+dy*scale,a*scale,b*scale,col)}
+  const petal=color(tone,91,71),shine=color(tone+17,98,80)
+  for(let i=0;i<8;i++){
+   let a=i*Math.PI/4+(still?0:.08*sin(phase+offset)),r=3+3*amount+kick*.5
+   let dx=round(cos(a)*r),dy=round(sin(a)*r)
+   u(dx-2,dy-3,5,7,petal);u(dx-3,dy-2,7,5,petal);u(dx-1,dy-2,2,1,shine)
+  }
+  u(-3,-2,7,5,'#ffdb80');u(-2,-3,5,7,'#ffdb80')
+  if(main){u(-1,-1,1,2,'#633946');u(1,-1,1,2,'#633946')}
+ }
+ const big=w>173
+ flower(cx+round(w*.115),h*.21,big?.76:.57,grow(4,7),hue+35,2,false)
+ if(big)flower(cx-round(w*.122),h*.235,.83,grow(8,9),hue-35,4,false)
+ else flower(cx-3,h*.11,.42,grow(8,9),hue-35,4,false)
+ flower(cx,h*.49,Math.min(2,w*.0126),grow(0,8),hue,0,true)
+ if(!still&&vol>.12)for(let i=0;i<8;i++){
+  let f=(phase*.22+i*.37)%1
+  g.globalAlpha=sin(f*Math.PI)*vol
+  p(cx+sin(i*9+f*3)*w*.135,h*.78-f*h*.56,2,1,color(hue+34,93,82))
+ }
+ g.globalAlpha=1
+ s.history.forEach((a,i)=>{let b=Math.max(1,round(unit(Math.sqrt(a)*2)*8));p((i+120-s.history.length)*w/120,h-4-b,1,b,'#92e9b4')})
 }
 
 const input=$('input'),media=navigator.mediaDevices
@@ -191,7 +265,7 @@ $('start').onclick=async()=>{
  let track=stream.getAudioTracks()[0];channels=Math.min(2,track.getSettings().channelCount||1);rate=ctx.sampleRate
  $('rate').textContent=rate/1000+' kHz · '+(channels===2?'STEREO':'MONO')
  source=ctx.createMediaStreamSource(stream);node=ctx.createScriptProcessor(4096,channels,1)
- parts=[];bytes=0
+ parts=[];bytes=0;phase=level=drive=accent=0;reference=.02
  node.onaudioprocess=({inputBuffer:b})=>{
  if(s.mode!=='recording')return
  let data=new Int16Array(b.length*channels),peak=[0,0]
@@ -200,7 +274,7 @@ $('start').onclick=async()=>{
  for(let i=0;i<a.length;i++){let x=Math.max(-1,Math.min(1,a[i]));peak[j]=Math.max(peak[j],Math.abs(x));data[i*channels+j]=Math.round(x*(x<0?32768:32767))}
  }
  parts.push(data);bytes+=data.byteLength;s.seconds=bytes/(2*channels*rate)
- s.peak=peak;s.history.push(Math.max(...peak));if(s.history.length>120)s.history.shift()
+ hear(Math.max(...peak),b.length/rate);s.peak=peak;s.history.push(Math.max(...peak));if(s.history.length>120)s.history.shift()
  update();if(bytes>=128*1024*1024)finish('已達單段 128 MB 上限，請下載後再錄。')
  }
  source.connect(node);node.connect(ctx.destination);s.mode='recording'
