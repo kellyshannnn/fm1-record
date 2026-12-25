@@ -143,6 +143,23 @@ function paintGarden(now){
  }
  scheduleGarden()
 }
+function petalDetails(ctx,u,scale){
+ if(scale<1.12)return
+ ctx.save()
+ // Small stepped creases inside the eight petals. Leave the centre untouched.
+ for(const a of [-1,1])for(const b of [-1,1]){
+  for(let i=0;i<3;i++){
+   const x=a>0?5+i:-5-i,y=b>0?2+Math.floor(i/2):-2-Math.floor(i/2)
+   ctx.globalAlpha=.18-i*.035
+   u(x,y,1,1,'#802648');u(y,x,1,1,'#802648')
+  }
+  ctx.globalAlpha=.34
+  u(a*5,b*5,1,1,'#fff3c9')
+ }
+ ctx.globalAlpha=.22
+ u(-2,7,4,1,'#b03657');u(6,1,2,1,'#fff0bc')
+ ctx.restore()
+}
 function drawClassic(){
  let c=$('art'),g=c.getContext('2d'),w=c.width=Math.round(c.clientWidth/3),h=c.height=Math.round(c.clientHeight/3)
  function p(x,y,a,b,color){g.fillStyle=color;g.fillRect(Math.floor(x),Math.floor(y),a,b)}
@@ -153,8 +170,13 @@ function drawClassic(){
  let u=(a,b,d,e,f)=>p(cx+a*k,cy+b*k,d*k,e*k,f)
  p(cx-1,cy,2,h-cy-3,'#66b690')
  for(let j=0;j<5;j++){u(j,14-j,3,2,green);u(-j-3,17-j,3,2,'#54a085')}
+ if(k>1)for(let j=0;j<5;j++){
+  p(cx+(j+1)*k,cy+(15-j)*k,Math.ceil(k),1,'#bae9ac')
+  p(cx-(j+2)*k,cy+(18-j)*k,Math.ceil(k),1,'#86c995')
+ }
  for(let i=0;i<8;i++){let a=i*Math.PI/4,dx=Math.round(Math.cos(a)*6),dy=Math.round(Math.sin(a)*6)
  u(dx-2,dy-3,5,7,col);u(dx-3,dy-2,7,5,col);u(dx-1,dy-2,2,1,'#ffb48b')}
+ petalDetails(g,u,k)
  u(-3,-2,7,5,'#ffdb80');u(-2,-3,5,7,'#ffdb80');u(-1,-1,1,2,'#633946');u(2,-1,1,2,'#633946')
  }
  flower(x,y-Math.round(v*4),w>190?2:1.45,'#ff806f')
@@ -205,6 +227,7 @@ function draw(){
   for(let side of [-1,1]){
    let j=round(length*(side>0?.42:.27)),size=round(k*4*amount)
    for(let n=0;n<size;n++)p(stem(j)+side*(n+1)-1,base-j-n,3,round((size-n)*.45)+1,side>0?leaf:'#529d89')
+   if(main)for(let n=1;n<size-1;n++)p(stem(j)+side*(n+1),base-j-n+1,1,1,side>0?'#bae9ac':'#86c995')
   }
   const head=round(stem(length)),y=base-length
   let scale=k*(.34+.66*amount)*(1+.055*vol+.07*kick)
@@ -215,8 +238,9 @@ function draw(){
    let dx=round(cos(a)*r),dy=round(sin(a)*r)
    u(dx-2,dy-3,5,7,petal);u(dx-3,dy-2,7,5,petal);u(dx-1,dy-2,2,1,shine)
   }
+  if(amount>.88)petalDetails(g,u,scale)
   u(-3,-2,7,5,'#ffdb80');u(-2,-3,5,7,'#ffdb80')
-  if(scale>.56){u(-1,-1,1,2,'#633946');u(1,-1,1,2,'#633946')}
+  if(scale>.56){u(-1,-1,1,2,'#633946');u(2,-1,1,2,'#633946')}
  }
  const big=w>173
  flower(cx+round(w*.115),h*.21,big?.76:.57,grow(4,7),hue+35,2,false)
