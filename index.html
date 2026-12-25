@@ -4,6 +4,20 @@
 *{box-sizing:border-box}body{margin:0;background:#18191d;color:#faf4df;font:15px system-ui,"Microsoft JhengHei",sans-serif}main{max-width:900px;margin:auto;padding:4vh 22px}header,.row,.controls,.track,footer{display:flex;align-items:center;gap:12px}header,.row,footer{justify-content:space-between}header{margin-bottom:24px}h1{margin:0;font-size:25px;letter-spacing:-1px}small,.mono,footer{font: bold 12px Consolas,monospace;letter-spacing:1px}small,footer{color:#acacaf}header b{color:#ff897b;font-size:30px;vertical-align:middle}button,select,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}button,a{background:#393a41;border:1px solid #505059;border-radius:10px;font-weight:700;padding:11px 15px;display:inline-flex;justify-content:center;align-items:center;gap:9px}button:hover,a:hover{filter:brightness(1.15)}button:disabled{opacity:.42;cursor:default}button:active{transform:translateY(2px)}section{border:1px solid #49494d;background:linear-gradient(155deg,#36363b,#292a30);border-radius:26px;padding:25px;box-shadow:0 6px #101114,0 18px 40px #0003}.display{border:6px solid #151619;border-radius:16px;overflow:hidden;background:#182d30;position:relative;color:#ffecca;isolation:isolate}.display:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#0001 3px 4px);box-shadow:inset 0 3px 12px #0005}canvas{width:100%;height:100%;position:absolute;inset:0;image-rendering:pixelated;z-index:-1}.screen{padding:25px}.state{color:#9de2bd}.rec{color:#ff8b7d}.time{font: bold clamp(36px,7vw,76px)/1.35 Consolas,monospace;letter-spacing:-.06em;margin:10px 0 0}.device{font-size:14px;color:#f3ddbe}.meters{margin:26px 0 12px;width:58%}.meter{display:flex;align-items:center;gap:9px;margin:7px 0}.meter i{position:relative;flex:1;height:10px;background:linear-gradient(to right,#91deb3 70%,#ffcf74 70% 90%,#ff7067 90%);mask:repeating-linear-gradient(90deg,black 0 7px,transparent 7px 10px)}.meter em{position:absolute;right:0;top:0;height:100%;background:#345053;width:100%}.meter span{min-width:52px;text-align:right}.controls{margin-top:24px}.controls button{flex:1;height:66px;border:0;box-shadow:inset 0 2px #fff4,0 5px #151518;font-size:17px;background:#575960}.controls #start{background:#ff8979;color:#351f24;flex:1.45}.controls #stop{background:#e7decc;color:#28262b}.symbol{font-size:22px}.hint{font-size:13px;line-height:1.65;color:#c5c5c8;margin:21px 0 0}h2{font-size:18px;margin:0}.library{margin:36px 0 16px}.track{background:#24252b;border-radius:14px;padding:16px;margin-bottom:11px;flex-wrap:wrap}.track div{flex:1;min-width:170px}.track small{display:block;margin-top:6px;letter-spacing:0}.track a{color:#ffad99}audio{width:100%;height:42px}footer{margin-top:25px;font-size:10px}.empty{padding:23px;text-align:center;border:1px dashed #47484c;border-radius:14px;color:#a5a4aa;font-size:14px}dialog{background:#272930;color:#fff;border:1px solid #555;border-radius:20px;max-width:min(430px,92%);text-align:center}dialog::backdrop{background:#0009}dialog img{width:200px;display:block;margin:20px auto;image-rendering:pixelated}dialog p{overflow-wrap:anywhere;font-size:14px;line-height:1.65}[hidden]{display:none!important}#warn{color:#ffae91}#address{font:13px monospace;user-select:all}
 @media(max-width:600px){main{padding:22px 12px}h1{font-size:21px}section{padding:12px;border-radius:19px}.screen{padding:16px 12px}.meters{width:72%;margin-top:64px}.controls{gap:7px;margin:16px 0 0}.controls button{font-size:15px;height:58px;padding:6px;gap:5px}.controls #start{flex:1.24}.symbol{font-size:16px}.hint{margin:16px 4px 3px}.time{font-size:clamp(31px,10vw,53px);margin-top:18px}.track{padding:12px;gap:8px}.track button,.track a{padding:10px;font-size:13px}.track div{min-width:145px;font-size:14px}.mono{letter-spacing:0;font-size:11px}.device{font-size:12px}header{margin-bottom:18px}header button{padding:9px;font-size:13px}}
 h1{display:flex;align-items:center;gap:.28em;line-height:1;font-family:Arial,sans-serif;letter-spacing:-.035em;font-size:clamp(16px,5vw,25px);white-space:nowrap}h1 svg{width:1.12em;height:1.12em}footer{justify-content:flex-end}@media(max-width:360px){header button{padding:8px 5px;font-size:12px}header{gap:4px}}.source{display:flex;gap:8px;margin-top:16px}.source select{min-width:0;flex:1;padding:8px;background:#191a1e;border:1px solid #64656c;border-radius:9px;color:white;font-size:16px}.source button{font-size:14px}.hint,footer{font:14px/1.6 system-ui;color:#ddd;letter-spacing:0}.device{display:block;width:60%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.controls{margin-top:16px}</style>
+<style>
+.track .save{background:#ff9988;color:#301925;border-color:#ffb4a8}
+.track .save-note{flex:0 0 100%;margin:0;font-size:14px;line-height:1.55;color:#b8e7d1;overflow-wrap:anywhere}
+.save-note:empty{display:none}
+details{color:#dedddd;font-size:14px;line-height:1.65;margin:15px 0}
+summary{cursor:pointer;color:#ffb4a8}
+@media(max-width:680px){
+ .track>div{flex:0 0 100%}
+ .track button,.track a{min-height:44px;flex:1;padding:9px 6px;font-size:14px;white-space:nowrap}
+ .track .save,.track a{flex:1.6}
+ .track audio{flex:0 0 100%;min-width:0}
+}
+@media(max-width:370px){.track button,.track a,.track .save{flex:1 1 42%}}
+</style>
 <main>
 <header><h1><svg aria-hidden="true" viewBox="0 0 32 32" fill="#ff897b"><circle cx="16" cy="9" r="7"/><circle cx="23" cy="14" r="7"/><circle cx="20.5" cy="22" r="7"/><circle cx="11.5" cy="22" r="7"/><circle cx="9" cy="14" r="7"/><circle cx="16" cy="16" r="4.2" fill="#18191d"/></svg>RECORD</h1><small>WAV · 16 BIT</small></header>
 <section>
@@ -20,10 +34,58 @@ h1{display:flex;align-items:center;gap:.28em;line-height:1;font-family:Arial,san
 </section>
 <div class="row library"><h2>我的錄音</h2><small id="count"></small></div>
 <div id="tracks"></div>
-<footer><span>音訊只留在這台裝置，離開前請下載 WAV。</span></footer>
+<details id="help"><summary>如何選擇儲存位置？</summary>
+<p>錄音停止後，點「另存 WAV」。如果出現儲存視窗，選擇資料夾和檔名後再儲存。</p>
+<p><b>iPhone／iPad</b>　從分享選單選「儲存到檔案」，再選「我的 iPhone」或 iCloud 雲碟中的資料夾。若只看到播放器，請點播放器的分享按鈕。</p>
+<p><b>Android</b>　如果出現分享選單，請選支援儲存檔案的 App，例如雲端硬碟，再選資料夾。若沒有可用選項，請點「下載 WAV」，再到「檔案」移動音檔。</p>
+<p>「下載 WAV」使用瀏覽器的下載設定。請確認檔案已存好再關閉網頁。</p>
+</details>
+<footer><span>錄音僅在此頁暫存，離開前請儲存 WAV。</span></footer>
 </main><script>
 const $=id=>document.getElementById(id);let s={mode:'idle',files:[],peak:[0,0],seconds:0,history:[]},last=''
 function clock(t){return [t/3600,t/60%60,t%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':')}
+function saveControls(el,f){
+ const save=el.querySelector('.save'),note=el.querySelector('.save-note')
+ const picker=typeof window.showSaveFilePicker==='function'
+ let payload=null
+ if(navigator.share&&navigator.canShare){
+  for(const type of ['audio/wav','audio/x-wav','audio/wave']){
+   try{
+    const files=[new File([f.blob],f.name,{type})]
+    if(navigator.canShare({files})){payload={files};break}
+   }catch{}
+  }
+ }
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ const hint=ios?'請選「儲存到檔案」，再選擇資料夾。':'請選能儲存檔案的 App，再選擇資料夾。'
+ let usePicker=picker
+ if(!picker&&payload)note.textContent='點「另存 WAV」後，'+hint
+ if(!picker&&!payload)save.textContent='存檔說明'
+ save.onclick=async()=>{
+  if(!usePicker&&!payload){$('help').open=true;$('help').scrollIntoView({block:'nearest'});return}
+  save.disabled=true
+  let writer
+  try{
+   if(usePicker){
+    const file=await window.showSaveFilePicker({id:'fm1-record',suggestedName:f.name,types:[{description:'WAV 音訊',accept:{'audio/wav':['.wav']}}]})
+    writer=await file.createWritable()
+    await writer.write(f.blob);await writer.close()
+    note.textContent='已儲存 '+file.name
+   }else{
+    note.textContent=hint
+    await navigator.share(payload)
+    note.textContent='請確認檔案已儲存，再離開此頁。'
+   }
+  }catch(e){
+   if(writer)try{await writer.abort()}catch{}
+   if(e.name==='AbortError')note.textContent='已取消，錄音仍在此頁。'
+   else if(usePicker&&payload){
+    usePicker=false;save.textContent='分享 WAV'
+    note.textContent='無法直接另存，請改點「分享 WAV」。'+hint
+   }else note.textContent='無法另存，請改用「下載 WAV」。錄音仍在此頁。'
+  }finally{save.disabled=false}
+ }
+}
 function display(data){
  s=data;let m=s.mode,rec=m==='recording',paused=m==='paused'
  $('state').textContent=({idle:'◇　待命',starting:'○　準備中',recording:'●　錄音中',paused:'Ⅱ　已暫停',saving:'■　存檔中'})[m]
@@ -43,9 +105,11 @@ function display(data){
  s.files.forEach(f=>{
  let el=document.createElement('div');el.className='track'
  let date=f.name.slice(4,14)+'　'+f.name.slice(15,23).replaceAll('-',':')
- el.innerHTML='<div>'+date+'<small>'+clock(f.secs)+'　·　'+(f.mb).toFixed(2)+' MB</small></div><button>試聽</button><a>下載 WAV</a>'
+ el.innerHTML='<div>'+date+'<small>'+clock(f.secs)+'　·　'+(f.mb).toFixed(2)+' MB</small></div><button>試聽</button><button class="save">另存 WAV</button><a>下載 WAV</a>'
  let del=document.createElement('button');del.textContent='移除';del.onclick=()=>{if(confirm('移除這段暫存錄音？')){URL.revokeObjectURL(f.link);s.files=s.files.filter(t=>t!==f);display(s)}};el.append(del);let a=el.querySelector('a');a.href=f.link;a.download=f.name
  let b=el.querySelector('button');b.onclick=()=>{let audio=el.querySelector('audio');if(audio){audio.pause();audio.remove();b.textContent='試聽';return}document.querySelectorAll('audio').forEach(x=>x.pause());audio=new Audio(f.link);audio.controls=true;el.append(audio);audio.play().catch(()=>{});b.textContent='收起'}
+ const note=document.createElement('p');note.className='save-note';note.setAttribute('role','status');el.append(note)
+ saveControls(el,f)
  $('tracks').append(el)
  })
  }
@@ -114,7 +178,7 @@ function finish(msg=''){
  if(bytes){
  let blob=new Blob([wav(bytes,channels,rate),...parts],{type:'audio/wav'})
  let name='FM1-'+new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,23).replace(/[:.]/g,'-')+'.wav'
- s.files.unshift({link:URL.createObjectURL(blob),name,mb:blob.size/1e6,secs:s.seconds})
+ s.files.unshift({blob,link:URL.createObjectURL(blob),name,mb:blob.size/1e6,secs:s.seconds})
  }else s.error='沒有收到音訊資料，請重新選擇輸入。'
  parts=[];update()
 }
