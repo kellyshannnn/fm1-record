@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17191c"><title>RECORD • FM-1 錄音機</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#18191d;color:#faf4df;font:15px system-ui,"Microsoft JhengHei",sans-serif}main{max-width:900px;margin:auto;padding:4vh 22px}header,.row,.controls,.track,footer{display:flex;align-items:center;gap:12px}header,.row,footer{justify-content:space-between}header{margin-bottom:24px}h1{margin:0;font-size:25px;letter-spacing:-1px}small,.mono,footer{font: bold 12px Consolas,monospace;letter-spacing:1px}small,footer{color:#acacaf}header b{color:#ff897b;font-size:30px;vertical-align:middle}button,select,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}button,a{background:#393a41;border:1px solid #505059;border-radius:10px;font-weight:700;padding:11px 15px;display:inline-flex;justify-content:center;align-items:center;gap:9px}button:hover,a:hover{filter:brightness(1.15)}button:disabled{opacity:.42;cursor:default}button:active{transform:translateY(2px)}section{border:1px solid #49494d;background:linear-gradient(155deg,#36363b,#292a30);border-radius:26px;padding:25px;box-shadow:0 6px #101114,0 18px 40px #0003}.display{border:6px solid #151619;border-radius:16px;overflow:hidden;background:#182d30;position:relative;color:#ffecca;isolation:isolate}.display:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,#0001 3px 4px);box-shadow:inset 0 3px 12px #0005}canvas{width:100%;height:100%;position:absolute;inset:0;image-rendering:pixelated;z-index:-1}.screen{padding:25px}.state{color:#9de2bd}.rec{color:#ff8b7d}.time{font: bold clamp(36px,7vw,76px)/1.35 Consolas,monospace;letter-spacing:-.06em;margin:10px 0 0}.device{font-size:14px;color:#f3ddbe}.meters{margin:26px 0 12px;width:58%}.meter{display:flex;align-items:center;gap:9px;margin:7px 0}.meter i{position:relative;flex:1;height:10px;background:linear-gradient(to right,#91deb3 70%,#ffcf74 70% 90%,#ff7067 90%);mask:repeating-linear-gradient(90deg,black 0 7px,transparent 7px 10px)}.meter em{position:absolute;right:0;top:0;height:100%;background:#345053;width:100%}.meter span{min-width:52px;text-align:right}.controls{margin-top:24px}.controls button{flex:1;height:66px;border:0;box-shadow:inset 0 2px #fff4,0 5px #151518;font-size:17px;background:#575960}.controls #start{background:#ff8979;color:#351f24;flex:1.45}.controls #stop{background:#e7decc;color:#28262b}.symbol{font-size:22px}.hint{font-size:13px;line-height:1.65;color:#c5c5c8;margin:21px 0 0}h2{font-size:18px;margin:0}.library{margin:36px 0 16px}.track{background:#24252b;border-radius:14px;padding:16px;margin-bottom:11px;flex-wrap:wrap}.track div{flex:1;min-width:170px}.track small{display:block;margin-top:6px;letter-spacing:0}.track a{color:#ffad99}audio{width:100%;height:42px}footer{margin-top:25px;font-size:10px}.empty{padding:23px;text-align:center;border:1px dashed #47484c;border-radius:14px;color:#a5a4aa;font-size:14px}dialog{background:#272930;color:#fff;border:1px solid #555;border-radius:20px;max-width:min(430px,92%);text-align:center}dialog::backdrop{background:#0009}dialog img{width:200px;display:block;margin:20px auto;image-rendering:pixelated}dialog p{overflow-wrap:anywhere;font-size:14px;line-height:1.65}[hidden]{display:none!important}#warn{color:#ffae91}#address{font:13px monospace;user-select:all}
+@media(max-width:600px){main{padding:22px 12px}h1{font-size:21px}section{padding:12px;border-radius:19px}.screen{padding:16px 12px}.meters{width:72%;margin-top:64px}.controls{gap:7px;margin:16px 0 0}.controls button{font-size:15px;height:58px;padding:6px;gap:5px}.controls #start{flex:1.24}.symbol{font-size:16px}.hint{margin:16px 4px 3px}.time{font-size:clamp(31px,10vw,53px);margin-top:18px}.track{padding:12px;gap:8px}.track button,.track a{padding:10px;font-size:13px}.track div{min-width:145px;font-size:14px}.mono{letter-spacing:0;font-size:11px}.device{font-size:12px}header{margin-bottom:18px}header button{padding:9px;font-size:13px}}
+h1{display:flex;align-items:center;gap:.28em;line-height:1;font-family:Arial,sans-serif;letter-spacing:-.035em;font-size:clamp(16px,5vw,25px);white-space:nowrap}h1 svg{width:1.12em;height:1.12em}footer{justify-content:flex-end}@media(max-width:360px){header button{padding:8px 5px;font-size:12px}header{gap:4px}}.source{display:flex;gap:8px;margin-top:16px}.source select{min-width:0;flex:1;padding:8px;background:#191a1e;border:1px solid #64656c;border-radius:9px;color:white;font-size:16px}.source button{font-size:14px}.hint,footer{font:14px/1.6 system-ui;color:#ddd;letter-spacing:0}.device{display:block;width:60%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.controls{margin-top:16px}</style>
+<main>
+<header><h1><svg aria-hidden="true" viewBox="0 0 32 32" fill="#ff897b"><circle cx="16" cy="9" r="7"/><circle cx="23" cy="14" r="7"/><circle cx="20.5" cy="22" r="7"/><circle cx="11.5" cy="22" r="7"/><circle cx="9" cy="14" r="7"/><circle cx="16" cy="16" r="4.2" fill="#18191d"/></svg>RECORD</h1><small>WAV · 16 BIT</small></header>
+<section>
+<div class="display"><canvas id="art"></canvas><div class="screen">
+<div class="row mono"><span id="state" role="status">◇　待命</span><span id="rate">PCM WAV</span></div>
+<div class="time" id="time">00:00:00</div><span class="device">尚未選擇輸入</span>
+<div class="meters mono"><div class="meter">L<i><em></em></i><span>−∞ dB</span></div><div class="meter">R<i><em></em></i><span>−∞ dB</span></div></div>
+</div></div>
+<div class="source"><select id="input" aria-label="錄音來源"><option value="">請先取得音訊權限</option></select><button id="scan">選擇輸入</button></div><div class="controls">
+<button id="start" disabled><span class="symbol">●</span>開始錄音</button>
+<button id="pause" disabled>Ⅱ　暫停</button>
+<button id="stop" disabled><span class="symbol">■</span>停止</button></div>
+<p class="hint" id="hint">按「選擇輸入」允許瀏覽器使用麥克風，再確認錄音來源。</p><div id="warn" role="alert"></div>
+</section>
+<div class="row library"><h2>我的錄音</h2><small id="count"></small></div>
+<div id="tracks"></div>
+<footer><span>音訊只留在這台裝置，離開前請下載 WAV。</span></footer>
+</main><script>
+const $=id=>document.getElementById(id);let s={mode:'idle',files:[],peak:[0,0],seconds:0,history:[]},last=''
+function clock(t){return [t/3600,t/60%60,t%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':')}
+function display(data){
+ s=data;let m=s.mode,rec=m==='recording',paused=m==='paused'
+ $('state').textContent=({idle:'◇　待命',starting:'○　準備中',recording:'●　錄音中',paused:'Ⅱ　已暫停',saving:'■　存檔中'})[m]
+ $('state').className=rec?'rec':'state'
+ $('time').textContent=clock(s.seconds)
+ $('start').disabled=m!=='idle';$('pause').disabled=!rec&&!paused;$('stop').disabled=!rec&&!paused
+ $('pause').textContent=paused?'▶　繼續':'Ⅱ　暫停'
+ $('input').disabled=$('scan').disabled=m!=='idle';$('start').disabled=m!=='idle'||!$('input').value
+
+ $('hint').textContent=rec?'錄音中，請保持網頁開啟，避免鎖屏。':paused?'錄音已暫停。按「繼續」接著錄，或按「停止」存檔。':'確認輸入後按「開始錄音」。音檔僅在此頁暫存，離開前請下載。'
+ $('warn').textContent=s.error||(rec&&Math.max(...s.peak)>.997?'訊號接近滿刻度，請留意破音。':rec&&s.history.length>50&&Math.max(...s.history.slice(-50))<.0002?'目前沒有明顯訊號，請確認 FM-1 音量。':'')
+ document.querySelectorAll('.meter').forEach((el,i)=>{let v=20*Math.log10(s.peak[i]);el.querySelector('em').style.width=Math.min(100,-v/60*100)+'%';el.querySelector('span').textContent=(v<-60?'−∞':v.toFixed(1))+' dB'})
+
+ let list=JSON.stringify(s.files)
+ if(list!==last){last=list;$('count').textContent=String(s.files.length).padStart(2,'0')+' TAKES';$('tracks').replaceChildren()
+ if(!s.files.length)$('tracks').innerHTML='<div class="empty">完成第一段錄音後，就能在這裡回放和下載 WAV。</div>'
+ s.files.forEach(f=>{
+ let el=document.createElement('div');el.className='track'
+ let date=f.name.slice(4,14)+'　'+f.name.slice(15,23).replaceAll('-',':')
+ el.innerHTML='<div>'+date+'<small>'+clock(f.secs)+'　·　'+(f.mb).toFixed(2)+' MB</small></div><button>試聽</button><a>下載 WAV</a>'
+ let del=document.createElement('button');del.textContent='移除';del.onclick=()=>{if(confirm('移除這段暫存錄音？')){URL.revokeObjectURL(f.link);s.files=s.files.filter(t=>t!==f);display(s)}};el.append(del);let a=el.querySelector('a');a.href=f.link;a.download=f.name
+ let b=el.querySelector('button');b.onclick=()=>{let audio=el.querySelector('audio');if(audio){audio.pause();audio.remove();b.textContent='試聽';return}document.querySelectorAll('audio').forEach(x=>x.pause());audio=new Audio(f.link);audio.controls=true;el.append(audio);audio.play().catch(()=>{});b.textContent='收起'}
+ $('tracks').append(el)
+ })
+ }
+ draw()
+}
+function draw(){
+ let c=$('art'),g=c.getContext('2d'),w=c.width=Math.round(c.clientWidth/3),h=c.height=Math.round(c.clientHeight/3)
+ function p(x,y,a,b,color){g.fillStyle=color;g.fillRect(Math.floor(x),Math.floor(y),a,b)}
+ let x=Math.floor(w*.81),y=Math.floor(h*.43),v=Math.max(...s.peak),green='#8dd4a0'
+ for(let i=0;i<40;i++){let X=(i*79)%w,Y=(i*41)%h;if(X>w*.59)p(X,Y,1,1,'#67857d')}
+ for(let i=0;i<w;i++){let top=h-4-Math.round(2*Math.sin(i/7)+3*Math.cos(i/17));p(i,top,1,12,'#275049');p(i,h-3-Math.sin(i/5),1,6,'#346759')}
+ function flower(cx,cy,k,col){
+ let u=(a,b,d,e,f)=>p(cx+a*k,cy+b*k,d*k,e*k,f)
+ p(cx-1,cy,2,h-cy-3,'#66b690')
+ for(let j=0;j<5;j++){u(j,14-j,3,2,green);u(-j-3,17-j,3,2,'#54a085')}
+ for(let i=0;i<8;i++){let a=i*Math.PI/4,dx=Math.round(Math.cos(a)*6),dy=Math.round(Math.sin(a)*6)
+ u(dx-2,dy-3,5,7,col);u(dx-3,dy-2,7,5,col);u(dx-1,dy-2,2,1,'#ffb48b')}
+ u(-3,-2,7,5,'#ffdb80');u(-2,-3,5,7,'#ffdb80');u(-1,-1,1,2,'#633946');u(2,-1,1,2,'#633946')
+ }
+ flower(x,y-Math.round(v*4),w>190?2:1.45,'#ff806f')
+ flower(x+Math.floor(w*.105),h-18,.72,'#f7b978')
+ if(w>155)flower(x-Math.floor(w*.11),h-21,.85,'#df8697')
+ let hist=s.history||[]
+ hist.forEach((a,i)=>{let b=Math.max(1,Math.round(Math.sqrt(a)*9));p((i+120-hist.length)*w/120,h-6-b,1,b,'#92e9b4')})
+}
+
+const input=$('input'),media=navigator.mediaDevices
+let ctx,stream,node,source,parts,bytes,channels,rate
+function update(){
+ display(s)
+ if(!input.value)$('hint').textContent='按「選擇輸入」允許瀏覽器使用麥克風，再確認錄音來源。'
+ document.querySelector('.device').textContent=input.value?input.selectedOptions[0].text:'尚未選擇輸入'
+}
+function fail(e){
+ s.mode='idle';s.error=!media?'請使用 HTTPS 網址在 Chrome 或 Safari 開啟。':e.name==='NotAllowedError'?'請在瀏覽器的網站設定允許麥克風，再試一次。':'輸入無法使用，請檢查連接並重新選擇。';update()
+}
+$('scan').onclick=async()=>{
+ s.error='';s.mode='starting';update()
+ let temp
+ try{
+ temp=await media.getUserMedia({audio:true})
+ let devices=(await media.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId)
+ input.replaceChildren()
+ for(let d of devices)input.add(new Option(d.label||'音訊輸入 '+(input.length+1),d.deviceId))
+ let fm=devices.find(d=>/CoralFlower In|FM-1/i.test(d.label)&&!['default','communications'].includes(d.deviceId))
+ if(fm)input.value=fm.deviceId
+ if(!devices.length)input.add(new Option(temp.getAudioTracks()[0].label||'系統預設輸入','auto'))
+ $('scan').textContent='重新偵測';s.mode='idle';update()
+ }catch(e){fail(e)}finally{temp?.getTracks().forEach(t=>t.stop())}
+}
+input.onchange=()=>{s.error='';update()}
+function wav(n,c,r){
+ let b=new ArrayBuffer(44),v=new DataView(b)
+ for(let [off,str] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])for(let i=0;i<str.length;i++)v.setUint8(off+i,str.charCodeAt(i))
+ for(let [o,x] of [[4,n+36],[16,16],[24,r],[28,r*c*2],[40,n]])v.setUint32(o,x,true)
+ for(let [o,x] of [[20,1],[22,c],[32,c*2],[34,16]])v.setUint16(o,x,true)
+ return b
+}
+function release(){
+ if(node){node.onaudioprocess=null;node.disconnect();node=null}
+ source?.disconnect();stream?.getTracks().forEach(t=>t.stop());ctx?.close().catch(()=>{});ctx=source=stream=null
+}
+function finish(msg=''){
+ if(!['paused','recording'].includes(s.mode))return
+ release();s.mode='idle';s.peak=[0,0];s.error=msg
+ if(bytes){
+ let blob=new Blob([wav(bytes,channels,rate),...parts],{type:'audio/wav'})
+ let name='FM1-'+new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,23).replace(/[:.]/g,'-')+'.wav'
+ s.files.unshift({link:URL.createObjectURL(blob),name,mb:blob.size/1e6,secs:s.seconds})
+ }else s.error='沒有收到音訊資料，請重新選擇輸入。'
+ parts=[];update()
+}
+$('start').onclick=async()=>{
+ document.querySelectorAll('audio').forEach(a=>a.pause())
+ Object.assign(s,{error:'',mode:'starting',seconds:0,history:[]});update()
+ try{
+ ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume()
+ stream=await media.getUserMedia({audio:{deviceId:input.value==='auto'?undefined:{exact:input.value},channelCount:{ideal:2},echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+ let track=stream.getAudioTracks()[0];channels=Math.min(2,track.getSettings().channelCount||1);rate=ctx.sampleRate
+ $('rate').textContent=rate/1000+' kHz · '+(channels===2?'STEREO':'MONO')
+ source=ctx.createMediaStreamSource(stream);node=ctx.createScriptProcessor(4096,channels,1)
+ parts=[];bytes=0
+ node.onaudioprocess=({inputBuffer:b})=>{
+ if(s.mode!=='recording')return
+ let data=new Int16Array(b.length*channels),peak=[0,0]
+ for(let j=0;j<channels;j++){
+ let a=b.getChannelData(j)
+ for(let i=0;i<a.length;i++){let x=Math.max(-1,Math.min(1,a[i]));peak[j]=Math.max(peak[j],Math.abs(x));data[i*channels+j]=Math.round(x*(x<0?32768:32767))}
+ }
+ parts.push(data);bytes+=data.byteLength;s.seconds=bytes/(2*channels*rate)
+ s.peak=peak;s.history.push(Math.max(...peak));if(s.history.length>120)s.history.shift()
+ update();if(bytes>=128*1024*1024)finish('已達單段 128 MB 上限，請下載後再錄。')
+ }
+ source.connect(node);node.connect(ctx.destination);s.mode='recording'
+ track.onended=()=>finish('輸入已中斷，請下載已錄製的內容。')
+ ctx.onstatechange=()=>{if(ctx&&['interrupted','suspended'].includes(ctx.state))finish('錄音中斷，請確認已錄內容。')}
+ update()
+ }catch(e){release();fail(e)}
+}
+$('pause').onclick=()=>{s.mode=s.mode==='paused'?'recording':'paused';s.peak=[0,0];update()}
+$('stop').onclick=()=>finish()
+window.onresize=draw
+window.onbeforeunload=e=>{if(s.mode!=='idle'||s.files.length){e.preventDefault();e.returnValue=true}}
+update()
+</script></html>
