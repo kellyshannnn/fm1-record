@@ -143,10 +143,32 @@ function paintGarden(now){
  }
  scheduleGarden()
 }
+function drawClassic(){
+ let c=$('art'),g=c.getContext('2d'),w=c.width=Math.round(c.clientWidth/3),h=c.height=Math.round(c.clientHeight/3)
+ function p(x,y,a,b,color){g.fillStyle=color;g.fillRect(Math.floor(x),Math.floor(y),a,b)}
+ let x=Math.floor(w*.81),y=Math.floor(h*.43),v=Math.max(...s.peak),green='#8dd4a0'
+ for(let i=0;i<40;i++){let X=(i*79)%w,Y=(i*41)%h;if(X>w*.59)p(X,Y,1,1,'#67857d')}
+ for(let i=0;i<w;i++){let top=h-4-Math.round(2*Math.sin(i/7)+3*Math.cos(i/17));p(i,top,1,12,'#275049');p(i,h-3-Math.sin(i/5),1,6,'#346759')}
+ function flower(cx,cy,k,col){
+ let u=(a,b,d,e,f)=>p(cx+a*k,cy+b*k,d*k,e*k,f)
+ p(cx-1,cy,2,h-cy-3,'#66b690')
+ for(let j=0;j<5;j++){u(j,14-j,3,2,green);u(-j-3,17-j,3,2,'#54a085')}
+ for(let i=0;i<8;i++){let a=i*Math.PI/4,dx=Math.round(Math.cos(a)*6),dy=Math.round(Math.sin(a)*6)
+ u(dx-2,dy-3,5,7,col);u(dx-3,dy-2,7,5,col);u(dx-1,dy-2,2,1,'#ffb48b')}
+ u(-3,-2,7,5,'#ffdb80');u(-2,-3,5,7,'#ffdb80');u(-1,-1,1,2,'#633946');u(2,-1,1,2,'#633946')
+ }
+ flower(x,y-Math.round(v*4),w>190?2:1.45,'#ff806f')
+ flower(x+Math.floor(w*.105),h-18,.72,'#f7b978')
+ if(w>155)flower(x-Math.floor(w*.11),h-21,.85,'#df8697')
+ let hist=s.history||[]
+ hist.forEach((a,i)=>{let b=Math.max(1,Math.round(Math.sqrt(a)*9));p((i+120-hist.length)*w/120,h-6-b,1,b,'#92e9b4')})
+}
+
 function draw(){
+ if(s.mode!=="recording"&&s.mode!=="paused")return drawClassic()
  const w=Math.round(canvas.clientWidth/3),h=Math.round(canvas.clientHeight/3)
  if(!w||!h)return
- if(canvas.width!==w*2||canvas.height!==h*2){canvas.width=w*2;canvas.height=h*2;g.setTransform(2,0,0,2,0,0)}
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  const sin=Math.sin,cos=Math.cos,round=Math.round,t=s.seconds
  const demo=t===0&&s.mode!=='recording'&&s.mode!=='paused'
  const still=quietMotion.matches||demo,vol=still?0:level,kick=still?0:accent
@@ -178,62 +200,28 @@ function draw(){
   const sway=still?0:sin(phase+offset)*(.75+2.4*vol)
   const length=round(height*(.25+.75*amount)+kick*(main?3:1))
   const stem=j=>x+sway*(j/length)**2
-  const leaf=color(146+20*sin(t*.079),48,62)
-  for(let j=0;j<=length;j++){
-   p(stem(j)-1,base-j,main?2:1,1,'#38866d')
-   if(main)p(stem(j)-1,base-j,1,1,leaf)
-  }
+  const leaf=color(146+20*sin(t*.079),44,61)
+  for(let j=0;j<=length;j++)p(stem(j)-1,base-j,main?2:1,1,leaf)
   for(let side of [-1,1]){
-   let j=round(length*(side>0?.38:.24)),size=round(k*5*amount)
-   for(let n=0;n<size;n++){
-    const xx=stem(j)+side*(n+1)-1,yy=base-j-n*.72,breadth=round(sin(Math.PI*n/size)*size*.34)
-    p(xx,yy-breadth,1,breadth+1,leaf)
-    p(xx,yy,1,breadth+1,'#419e78')
-    if(main&&n>0)p(xx,yy,1,1,'#b5e9a4')
-   }
+   let j=round(length*(side>0?.42:.27)),size=round(k*4*amount)
+   for(let n=0;n<size;n++)p(stem(j)+side*(n+1)-1,base-j-n,3,round((size-n)*.45)+1,side>0?leaf:'#529d89')
   }
   const head=round(stem(length)),y=base-length
   let scale=k*(.34+.66*amount)*(1+.055*vol+.07*kick)
-  const dot=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(round(x*2)/2,round(y*2)/2,Math.max(1,round(2*w))/2,Math.max(1,round(2*h))/2)}
-  function u(dx,dy,a,b,col){dot(head+dx*scale,y+dy*scale,a*scale,b*scale,col)}
-  function puff(x,y,r,col){
-   u(x-r,y-r*.55,r*2,r*1.1,col)
-   u(x-r*.8,y-r*.8,r*1.6,r*1.6,col)
-   u(x-r*.55,y-r,r*1.1,r*2,col)
+  function u(dx,dy,a,b,col){p(head+dx*scale,y+dy*scale,a*scale,b*scale,col)}
+  const petal=color(tone,91,71),shine=color(tone+17,98,80)
+  for(let i=0;i<8;i++){
+   let a=i*Math.PI/4+(still?0:.08*sin(phase+offset)),r=3+3*amount+kick*.5
+   let dx=round(cos(a)*r),dy=round(sin(a)*r)
+   u(dx-2,dy-3,5,7,petal);u(dx-3,dy-2,7,5,petal);u(dx-1,dy-2,2,1,shine)
   }
-  const shade=color(tone-12,68,52),shine=color(tone+14,100,86),ink='#502841'
-  const turn=still?0:.09*sin(phase+offset)
-  for(let layer=0;layer<2;layer++)for(let i=0;i<8;i++){
-   let a=i*Math.PI/4+turn,r=3.6+2.7*amount+kick*.35
-   let dx=cos(a)*r,dy=sin(a)*r
-   if(!layer){puff(dx,dy+.32,3.26,shade);continue}
-   puff(dx,dy,2.91,color(tone+(i%2)*5,91,70+4*(i%2)))
-   u(dx-1.65,dy-1.98,1.8,.69,shine)
-   u(dx-1.99,dy-1.32,.7,.72,shine)
-  }
-  puff(0,.25,5,shade);puff(0,0,4.65,'#ffbd63');puff(0,-.36,4.35,'#ffe39a')
-  if(main&&scale>.74){
-   const blink=!still&&((t+1.8)%4.7<.18||kick>.88)
-   for(const side of [-1,1]){
-    const ex=side*1.96
-    u(side*3.01-.78,.55,1.56,.82,'#f58a79')
-    if(blink){u(ex-.86,-.6,1.72,.55,ink);u(ex-.39,-1.06,.78,.52,ink)}
-    else{u(ex-.55,-1.71,1.1,2.13,ink);u(ex-.48,-1.62,.52,.65,'#fffdf4')}
-   }
-   if(vol>.61){puff(0,1.42,1,ink);u(-.6,1.64,1.2,.57,'#ff8f96')}
-   else{u(-1,.87,.53,.74,ink);u(.47,.87,.53,.74,ink);u(-.6,1.54,1.2,.5,ink)}
-  }else if(scale>.5){u(-2.35,-1,1,1.65,ink);u(1.35,-1,1,1.65,ink)}
-  if(main&&amount>.65){
-   let bx=head-scale*9,by=y-scale*8+(still?0:sin(phase)*1.5)
-   for(let side of [-1,1])dot(bx+side*1.25-1,by,2,1.5,'#ff9ab2')
-   dot(bx-2.25,by+1.5,4.5,1,'#ff8ba6');dot(bx-1.5,by+2.5,3,1,'#ff8ba6');dot(bx-.5,by+3.5,1,1,'#ff8ba6')
-   u(7.7,-8.6,.66,3,'#fff1ac');u(6.55,-7.46,3,.68,'#fff1ac')
-  }
+  u(-3,-2,7,5,'#ffdb80');u(-2,-3,5,7,'#ffdb80')
+  if(scale>.56){u(-1,-1,1,2,'#633946');u(1,-1,1,2,'#633946')}
  }
  const big=w>173
  flower(cx+round(w*.115),h*.21,big?.76:.57,grow(4,7),hue+35,2,false)
  if(big)flower(cx-round(w*.122),h*.235,.83,grow(8,9),hue-35,4,false)
- else flower(cx-8,h*.065,.43,grow(8,9),hue-35,4,false)
+ else flower(cx-3,h*.11,.42,grow(8,9),hue-35,4,false)
  flower(cx,h*.49,Math.min(2,w*.0126),grow(0,8),hue,0,true)
  if(!still&&vol>.12)for(let i=0;i<8;i++){
   let f=(phase*.22+i*.37)%1
